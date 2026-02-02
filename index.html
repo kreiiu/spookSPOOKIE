@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HAUNTED VALENTINE: A POOKIE MYSTERY</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Creepster&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  image-rendering: pixelated;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Press Start 2P', cursive;
+  background: #000;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* Horror theme colors */
+:root {
+  --dark-purple: #2d1b3d;
+  --blood-red: #8b0000;
+  --ghost-white: #e6e6fa;
+  --candle-orange: #ff8c00;
+  --grave-gray: #3a3a3a;
+  --moonlight: #b0c4de;
+  --shadow: #1a1a1a;
+}
+
+/* CRT Monitor Effect */
+.crt::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+              linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 6px 100%;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0.3;
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.27; }
+  5% { opacity: 0.33; }
+  10% { opacity: 0.37; }
+  15% { opacity: 0.42; }
+  20% { opacity: 0.45; }
+  25% { opacity: 0.47; }
+  30% { opacity: 0.50; }
+  35% { opacity: 0.52; }
+  40% { opacity: 0.55; }
+  45% { opacity: 0.57; }
+  50% { opacity: 0.60; }
+  55% { opacity: 0.63; }
+  60% { opacity: 0.67; }
+  65% { opacity: 0.70; }
+  70% { opacity: 0.73; }
+  75% { opacity: 0.77; }
+  80% { opacity: 0.80; }
+  85% { opacity: 0.83; }
+  90% { opacity: 0.87; }
+  95% { opacity: 0.93; }
+  100% { opacity: 1; }
+}
+
+/* Horror Stage */
+#stage {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, #0a0a2a, #1a1a4a);
+  overflow: hidden;
+  transition: all 1s ease;
+  transform: translateZ(0);
+}
+
+/* Haunted Mansion Background */
+.mansion {
+  position: absolute;
+  bottom: 35vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 400px;
+  height: 40vh;
+  background: linear-gradient(to bottom, #2c3e50, #1c2833);
+  border: 4px solid #000;
+  z-index: 2;
+}
+
+.mansion::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 20%;
+  width: 60%;
+  height: 40px;
+  background: #000;
+  clip-path: polygon(0 100%, 25% 0, 75% 0, 100% 100%);
+}
+
+.window {
+  position: absolute;
+  width: 30px;
+  height: 40px;
+  background: var(--candle-orange);
+  border: 2px solid #000;
+}
+
+.window:nth-child(1) { top: 20%; left: 15%; }
+.window:nth-child(2) { top: 20%; right: 15%; }
+.window:nth-child(3) { bottom: 30%; left: 50%; transform: translateX(-50%); }
+
+/* Moon */
+.moon {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 60px;
+  height: 60px;
+  background: var(--moonlight);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(176, 196, 222, 0.5);
+  z-index: 1;
+}
+
+/* Graveyard */
+.grave {
+  position: absolute;
+  bottom: 35vh;
+  width: 40px;
+  height: 50px;
+  background: var(--grave-gray);
+  border: 2px solid #000;
+  z-index: 3;
+}
+
+.grave::after {
+  content: 'RIP';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 6px;
+  color: #fff;
+}
+
+.grave:nth-child(1) { left: 5%; }
+.grave:nth-child(2) { left: 15%; }
+.grave:nth-child(3) { right: 15%; }
+.grave:nth-child(4) { right: 5%; }
+
+/* Trees - Dead version */
+.tree {
+  position: absolute;
+  bottom: 35vh;
+  width: 12px;
+  height: 80px;
+  background: #5d4037;
+  border: 2px solid #000;
+  z-index: 3;
+}
+
+.tree::after {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: -15px;
+  width: 40px;
+  height: 40px;
+  background: #2e7d32;
+  border: 2px solid #000;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  opacity: 0.3;
+}
+
+.tree:nth-child(1) { left: 8%; }
+.tree:nth-child(2) { right: 8%; }
+
+/* Ground */
+.floor {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 35vh;
+  background: linear-gradient(to top, #1a472a, #2e8b57);
+  border-top: 4px solid #000;
+  z-index: 4;
+}
+
+/* Fog Effect */
+.fog {
+  position: absolute;
+  bottom: 35vh;
+  width: 100%;
+  height: 40vh;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.1), transparent);
+  z-index: 5;
+  pointer-events: none;
+  animation: fogMove 20s linear infinite;
+}
+
+@keyframes fogMove {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Bats */
+.bat {
+  position: absolute;
+  font-size: 12px;
+  animation: flyBat 10s linear infinite;
+  z-index: 6;
+  filter: drop-shadow(0 0 2px #000);
+}
+
+@keyframes flyBat {
+  0% { transform: translateX(-100px) translateY(0) rotate(0deg); }
+  50% { transform: translateX(50vw) translateY(-30px) rotate(10deg); }
+  100% { transform: translateX(110vw) translateY(0) rotate(0deg); }
+}
+
+/* Characters - Horror Version */
+.character {
+  position: absolute;
+  bottom: 35vh;
+  width: 60px;
+  height: 90px;
+  z-index: 10;
+  animation: float 3s ease-in-out infinite;
+  transform: translateZ(0);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Pookie - holding flashlight */
+#pookie {
+  left: 20%;
+}
+
+.pookie-body {
+  position: absolute;
+  bottom: 0;
+  width: 40px;
+  height: 50px;
+  background: #4169e1;
+  border: 2px solid #000;
+  border-radius: 4px;
+}
+
+.pookie-head {
+  position: absolute;
+  bottom: 45px;
+  left: 10px;
+  width: 30px;
+  height: 30px;
+  background: #ffdbac;
+  border: 2px solid #000;
+  border-radius: 50%;
+}
+
+.pookie-eye {
+  position: absolute;
+  top: 8px;
+  width: 6px;
+  height: 8px;
+  background: #000;
+  border-radius: 50%;
+}
+
+.pookie-eye.left { left: 6px; }
+.pookie-eye.right { right: 6px; }
+
+.flashlight {
+  position: absolute;
+  top: 20px;
+  right: -15px;
+  width: 30px;
+  height: 10px;
+  background: #333;
+  border: 2px solid #000;
+}
+
+.flashlight-light {
+  position: absolute;
+  top: -30px;
+  right: -10px;
+  width: 100px;
+  height: 80px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 224, 0.3), transparent);
+  clip-path: polygon(0% 50%, 100% 0%, 100% 100%);
+  z-index: 1;
+}
+
+/* Juri - looking scared */
+#juri {
+  right: 20%;
+}
+
+.juri-body {
+  position: absolute;
+  bottom: 0;
+  width: 40px;
+  height: 50px;
+  background: #8a2be2;
+  border: 2px solid #000;
+  border-radius: 4px;
+}
+
+.juri-head {
+  position: absolute;
+  bottom: 45px;
+  left: 10px;
+  width: 30px;
+  height: 30px;
+  background: #ffdbac;
+  border: 2px solid #000;
+  border-radius: 50%;
+}
+
+.juri-eye {
+  position: absolute;
+  top: 8px;
+  width: 6px;
+  height: 8px;
+  background: #000;
+  border-radius: 50%;
+}
+
+.juri-eye.left { left: 6px; }
+.juri-eye.right { right: 6px; }
+
+/* Ghost */
+.ghost {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+  opacity: 0;
+  z-index: 15;
+  transition: all 0.5s ease;
+}
+
+/* UI - Horror Style */
+#ui {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  max-width: 500px;
+  background: rgba(0, 0, 0, 0.85);
+  border: 4px solid var(--blood-red);
+  padding: 12px;
+  z-index: 100;
+  box-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+  transform: translateZ(0) translateX(-50%);
+  transition: all 0.3s ease;
+}
+
+/* Dynamic positioning */
+@media (max-height: 600px) {
+  #ui { bottom: 5px; padding: 8px; }
+  .character { width: 50px; height: 75px; }
+}
+
+@media (min-height: 601px) and (max-height: 800px) {
+  #ui { bottom: 15px; }
+}
+
+@media (min-height: 801px) {
+  #ui { bottom: 20px; }
+}
+
+.msg {
+  color: #fff;
+  font-size: 8px;
+  line-height: 1.5;
+  min-height: 60px;
+  text-shadow: 1px 1px 2px #000;
+  font-family: 'Press Start 2P', cursive;
+  letter-spacing: 0.5px;
+}
+
+/* Horror grid for buttons */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  font-family: 'Press Start 2P', cursive;
+  padding: 12px;
+  background: linear-gradient(to bottom, #2d1b3d, #1a0a2a);
+  color: #fff;
+  border: 2px solid var(--blood-red);
+  cursor: pointer;
+  font-size: 8px;
+  text-shadow: 0 0 5px #ff0000;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  background: linear-gradient(to bottom, #3d2b4d, #2a1a3a);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+
+button:hover:before {
+  left: 100%;
+}
+
+/* Boot Screen - Horror Theme */
+#boot-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #000;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#boot-screen::before {
+  content: '◼◼◼ SYSTEM CORRUPTED ◼◼◼';
+  position: absolute;
+  top: 20%;
+  color: #ff0000;
+  font-size: 10px;
+  opacity: 0.5;
+  animation: glitch 0.3s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translateX(-1px); opacity: 0.5; }
+  50% { transform: translateX(1px); opacity: 0.7; }
+  100% { transform: translateX(-1px); opacity: 0.5; }
+}
+
+.loading-bar {
+  width: min(250px, 80vw);
+  height: 15px;
+  border: 2px solid var(--blood-red);
+  margin-top: 30px;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+#fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(to right, #8b0000, #ff0000);
+  transition: width 0.3s;
+}
+
+/* Horror effects */
+.static {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.1;
+  animation: staticMove 0.2s infinite;
+}
+
+@keyframes staticMove {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(10px); }
+}
+
+/* Jump scare flash */
+.jump-scare {
+  animation: scareFlash 0.3s ease-out;
+}
+
+@keyframes scareFlash {
+  0% { background: #ffffff; }
+  70% { background: #ff0000; }
+  100% { background: #000000; }
+}
+
+/* Hearts for ending */
+.heart-rain {
+  position: fixed;
+  font-size: 24px;
+  z-index: 50;
+  pointer-events: none;
+  animation: heartFall 5s linear forwards;
+  filter: drop-shadow(0 0 3px #ff0000);
+}
+
+@keyframes heartFall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .character { width: 50px; height: 75px; }
+  #pookie { left: 15%; }
+  #juri { right: 15%; }
+  .msg { font-size: 7px; min-height: 50px; }
+  button { font-size: 6px; padding: 10px; }
+  .ghost { font-size: 30px; }
+}
+
+@media (max-width: 768px) and (orientation: landscape) {
+  .floor { height: 40vh; }
+  .character { bottom: 40vh; }
+  .mansion, .grave, .tree { bottom: 40vh; }
+  .fog { bottom: 40vh; }
+}
+
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .msg { font-size: 9px; }
+  button { font-size: 8px; }
+}
+</style>
+</head>
+<body class="crt">
+
+<!-- Static TV Effect -->
+<div class="static"></div>
+
+<!-- Boot Screen -->
+<div id="boot-screen">
+  <div style="font-size: 12px; color: #ff0000; text-align: center; font-family: 'Creepster', cursive;">
+    HAUNTED VALENTINE.EXE<br>
+    <span style="font-size: 8px; color: #fff;">LOADING MYSTERY...</span>
+  </div>
+  <div class="loading-bar"><div id="fill"></div></div>
+  <div style="font-size: 6px; color: #666; margin-top: 20px;">ENTER IF YOU DARE...</div>
+</div>
+
+<!-- Stage -->
+<div id="stage">
+  <!-- Background Elements -->
+  <div class="moon"></div>
+  
+  <div class="mansion">
+    <div class="window"></div>
+    <div class="window"></div>
+    <div class="window"></div>
+  </div>
+  
+  <div class="grave"></div>
+  <div class="grave"></div>
+  <div class="grave"></div>
+  <div class="grave"></div>
+  
+  <div class="tree"></div>
+  <div class="tree"></div>
+  
+  <div class="fog"></div>
+  
+  <!-- Bats -->
+  <div class="bat" style="top:15%; animation-delay:0s;">🦇</div>
+  <div class="bat" style="top:25%; animation-delay:2s;">🦇</div>
+  <div class="bat" style="top:35%; animation-delay:4s;">🦇</div>
+  
+  <!-- Ghost -->
+  <div class="ghost" id="ghost">👻</div>
+  
+  <!-- Floor -->
+  <div class="floor"></div>
+  
+  <!-- Characters -->
+  <div class="character" id="pookie">
+    <div class="flashlight-light" id="flashlight"></div>
+    <div class="flashlight"></div>
+    <div class="pookie-body"></div>
+    <div class="pookie-head">
+      <div class="pookie-eye left"></div>
+      <div class="pookie-eye right"></div>
+    </div>
+  </div>
+  
+  <div class="character" id="juri">
+    <div class="juri-body"></div>
+    <div class="juri-head">
+      <div class="juri-eye left"></div>
+      <div class="juri-eye right"></div>
+    </div>
+  </div>
+  
+  <!-- UI -->
+  <div id="ui">
+    <div class="msg" id="msg-box">POOKIE: "Juri... this abandoned mansion gives me the creeps. Why did we come here?"</div>
+    <div class="grid" id="btn-box">
+      <button onclick="investigate()">▶ INVESTIGATE THE NOISE</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Elements
+const msg = document.getElementById('msg-box');
+const btns = document.getElementById('btn-box');
+const pookie = document.getElementById('pookie');
+const juri = document.getElementById('juri');
+const stage = document.getElementById('stage');
+const ghost = document.getElementById('ghost');
+const flashlight = document.getElementById('flashlight');
+let heartInterval = null;
+
+// Game state
+let mysterySolved = false;
+let scareCount = 0;
+
+// Sound effects (would be actual audio files in production)
+function playSound(type) {
+  // In a real implementation, you would play actual audio files
+  console.log(`Playing ${type} sound`);
+}
+
+// Boot loader
+let b = 0;
+const loader = setInterval(() => {
+  b = Math.min(b + 4, 100);
+  document.getElementById('fill').style.width = b + "%";
+  
+  // Add creepy loading messages
+  const messages = [
+    "ACCESSING MEMORY...",
+    "LOADING TERROR...",
+    "INITIALIZING FEAR...",
+    "CONNECTING TO AFTERLIFE..."
+  ];
+  
+  if (b % 25 === 0) {
+    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+    document.getElementById('boot-screen').lastElementChild.innerHTML = randomMsg;
+  }
+  
+  if (b >= 100) {
+    clearInterval(loader);
+    setTimeout(() => {
+      document.getElementById('boot-screen').style.display = 'none';
+      playSound('ambient');
+    }, 500);
+  }
+}, 100);
+
+// UI Helper
+function setUI(text, buttons) {
+  msg.innerHTML = text;
+  btns.innerHTML = buttons;
+}
+
+// Flashlight effect
+function toggleFlashlight(on) {
+  if (on) {
+    flashlight.style.background = 'linear-gradient(to right, transparent, rgba(255, 255, 224, 0.8), transparent)';
+    stage.style.background = 'linear-gradient(to bottom, #1a1a3a, #2a2a5a)';
+  } else {
+    flashlight.style.background = 'linear-gradient(to right, transparent, rgba(255, 255, 224, 0.3), transparent)';
+    stage.style.background = 'linear-gradient(to bottom, #0a0a2a, #1a1a4a)';
+  }
+}
+
+// Random scare
+function randomScare() {
+  if (scareCount >= 3) return;
+  
+  scareCount++;
+  const scares = [
+    () => {
+      // Bat swarm
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const bat = document.createElement('div');
+          bat.className = 'bat';
+          bat.innerHTML = '🦇';
+          bat.style.left = Math.random() * 100 + 'vw';
+          bat.style.top = Math.random() * 50 + 'vh';
+          stage.appendChild(bat);
+          setTimeout(() => bat.remove(), 2000);
+        }, i * 100);
+      }
+      setUI("JURI: \"Did you see that?! Bats!\"", btns.innerHTML);
+    },
+    () => {
+      // Ghost whisper
+      const whisper = document.createElement('div');
+      whisper.style.position = 'absolute';
+      whisper.style.top = '50%';
+      whisper.style.left = '50%';
+      whisper.style.transform = 'translate(-50%, -50%)';
+      whisper.style.color = '#fff';
+      whisper.style.fontSize = '6px';
+      whisper.style.opacity = '0';
+      whisper.style.transition = 'opacity 0.5s';
+      whisper.style.zIndex = '20';
+      whisper.innerHTML = 'HELP ME...';
+      stage.appendChild(whisper);
+      
+      setTimeout(() => whisper.style.opacity = '1', 100);
+      setTimeout(() => whisper.style.opacity = '0', 1500);
+      setTimeout(() => whisper.remove(), 2000);
+      
+      setUI("POOKIE: \"Did you hear that? Someone's whispering...\"", btns.innerHTML);
+    },
+    () => {
+      // Window light flicker
+      const windows = document.querySelectorAll('.window');
+      windows.forEach(w => {
+        w.style.background = '#ff0000';
+        setTimeout(() => w.style.background = 'var(--candle-orange)', 300);
+        setTimeout(() => w.style.background = '#ff0000', 600);
+        setTimeout(() => w.style.background = 'var(--candle-orange)', 900);
+      });
+      setUI("JURI: \"The windows! They're flickering!\"", btns.innerHTML);
+    }
+  ];
+  
+  const scare = scares[Math.floor(Math.random() * scares.length)];
+  scare();
+}
+
+// Story progression
+function investigate() {
+  toggleFlashlight(true);
+  setUI("JURI: \"I heard something upstairs... Should we check it out?\"",
+    `<button onclick="goUpstairs()">▶ GO UPSTAIRS</button>
+     <button onclick="stayDownstairs()">▶ STAY HERE</button>`);
+}
+
+function goUpstairs() {
+  randomScare();
+  setUI("POOKIE: \"Careful, the stairs are creaky... Wait, what's that shadow?\"",
+    `<button onclick="approachShadow()">▶ APPROACH THE SHADOW</button>
+     <button onclick="runAway()">▶ RUN AWAY</button>`);
+}
+
+function stayDownstairs() {
+  randomScare();
+  setUI("POOKIE: \"Maybe we should just leave... Oh no, the door just locked itself!\"",
+    `<button onclick="checkDoor()">▶ CHECK THE DOOR</button>
+     <button onclick="lookForKey()">▶ LOOK FOR A KEY</button>`);
+}
+
+function approachShadow() {
+  ghost.style.opacity = '1';
+  ghost.style.top = '30vh';
+  
+  setTimeout(() => {
+    stage.classList.add('jump-scare');
+    ghost.innerHTML = '💀';
+    setTimeout(() => {
+      stage.classList.remove('jump-scare');
+      ghost.innerHTML = '👻';
+    }, 300);
+  }, 1000);
+  
+  setUI("GHOST: \"WHO DARES DISTURB MY REST?\"",
+    `<button onclick="talkToGhost()">▶ TALK TO THE GHOST</button>
+     <button onclick="screamAndRun()">▶ SCREAM AND RUN</button>`);
+}
+
+function talkToGhost() {
+  ghost.style.opacity = '0.7';
+  setUI("GHOST: \"I've been trapped here for 100 years... Help me find my lost locket.\"",
+    `<button onclick="helpGhost()">▶ HELP THE GHOST</button>
+     <button onclick="refuseGhost()">▶ REFUSE AND FLEE</button>`);
+}
+
+function helpGhost() {
+  setUI("POOKIE: \"We'll help you. Where did you last see it?\"",
+    `<button onclick="searchLibrary()">▶ SEARCH THE LIBRARY</button>
+     <button onclick="searchBedroom()">▶ SEARCH THE BEDROOM</button>`);
+}
+
+function searchLibrary() {
+  randomScare();
+  setUI("JURI: \"Found it! A silver locket with a picture inside...\"",
+    `<button onclick="returnLocket()">▶ RETURN THE LOCKET</button>`);
+}
+
+function searchBedroom() {
+  randomScare();
+  setUI("POOKIE: \"Nothing here but dust and... wait, under the floorboard!\"",
+    `<button onclick="returnLocket()">▶ RETURN THE LOCKET</button>`);
+}
+
+function returnLocket() {
+  ghost.style.opacity = '0.3';
+  ghost.style.top = '15vh';
+  toggleFlashlight(false);
+  
+  setUI("GHOST: \"Thank you... I can finally rest. As thanks, I grant you safe passage.\"<br><br>The ghost fades away...",
+    `<button onclick="afterGhost()">▶ CONTINUE</button>`);
+}
+
+function afterGhost() {
+  ghost.style.opacity = '0';
+  stage.style.background = 'linear-gradient(to bottom, #4b0082, #8a2be2)';
+  mysterySolved = true;
+  
+  setUI("POOKIE: \"Wow... that was intense. Juri, there's something I need to ask you.\"",
+    `<button onclick="valentineQuestion()" style="background: linear-gradient(to bottom, #ff69b4, #ff1493);">▶ LISTEN TO POOKIE</button>`);
+}
+
+// Valentine's ending
+function valentineQuestion() {
+  stage.style.background = 'linear-gradient(to bottom, #ffb6c1, #ff69b4)';
+  stage.style.transition = 'background 2s';
+  
+  // Make characters move closer
+  pookie.style.left = '40%';
+  juri.style.right = '40%';
+  
+  setUI("POOKIE: \"After all we've been through tonight... Juri, will you be my Valentine?\"",
+    `<button onclick="acceptValentine()" style="background: linear-gradient(to bottom, #ff69b4, #ff1493);">▶ YES!</button>
+     <button id="no-btn" onmouseover="dodgeNoButton()" style="position: fixed; left: 50vw; top: 50vh;">NO</button>`);
+}
+
+function dodgeNoButton() {
+  const noBtn = document.getElementById('no-btn');
+  if (noBtn) {
+    const leftPos = Math.random() * 70 + 10;
+    const topPos = Math.random() * 70 + 10;
+    noBtn.style.left = `${leftPos}vw`;
+    noBtn.style.top = `${topPos}vh`;
+  }
+}
+
+function acceptValentine() {
+  setUI("POOKIE: \"YES! Even ghosts can't scare me as much as asking you that question!\"<br><br>JURI: \"I'd love to be your Valentine!\"",
+    `<button onclick="happyEnding()" style="grid-column: span 2; background: linear-gradient(to bottom, #ff69b4, #ff1493);">▶ CELEBRATE!</button>`);
+}
+
+function happyEnding() {
+  // Heart rain
+  clearInterval(heartInterval);
+  heartInterval = setInterval(() => {
+    for (let i = 0; i < 3; i++) {
+      setTimeout(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart-rain';
+        heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💖';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, i * 200);
+    }
+  }, 500);
+  
+  setUI("🎉 HAPPY VALENTINE'S DAY! 🎉<br><br>Even in the darkest haunted mansion, love finds a way!",
+    `<button onclick="location.reload()" style="grid-column: span 2; background: linear-gradient(to bottom, #32cd32, #228b22);">▶ PLAY AGAIN</button>`);
+}
+
+// Alternative endings
+function runAway() {
+  setUI("You ran away screaming! The mystery remains unsolved...",
+    `<button onclick="location.reload()">▶ TRY AGAIN</button>`);
+}
+
+function screamAndRun() {
+  setUI("Your scream attracted more ghosts! Game over.",
+    `<button onclick="location.reload()">▶ TRY AGAIN</button>`);
+}
+
+function refuseGhost() {
+  setUI("The ghost becomes angry! You're haunted forever.",
+    `<button onclick="location.reload()">▶ TRY AGAIN</button>`);
+}
+
+// Clean up
+window.addEventListener('beforeunload', () => {
+  if (heartInterval) clearInterval(heartInterval);
+});
+
+// Handle resize
+window.addEventListener('resize', () => {
+  if (window.innerWidth <= 480) {
+    pookie.style.left = '15%';
+    juri.style.right = '15%';
+  } else {
+    pookie.style.left = '20%';
+    juri.style.right = '20%';
+  }
+});
+</script>
+</body>
+</html>
